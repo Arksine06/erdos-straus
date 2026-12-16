@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.dll
+*.so
+*.dylib
+*.exe
+*.o
+.venv/
+.env
+.local/
+.DS_Store
