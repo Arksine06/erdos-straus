@@ -21,3 +21,7 @@ jobs:
         run: python -B computations/verify.py
       - name: Rebuild the small prefix independently
         run: python -B computations/scan.py --limit 1000000
+      - name: Compare strict Type II lists and the six-class bound
+        run: python -B computations/type_ii.py
+      - name: Verify the fixed-window prime regression case
+        run: python -B computations/prime_window.py

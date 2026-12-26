@@ -1,5 +1,21 @@
 # Reproducing the finite computations
 
+## Counting and the prime regression case
+
+From the repository root, use Python 3.12 with the standard library.
+
+~~~sh
+python -B computations/type_ii.py
+python -B computations/type_ii.py --prime 1009
+python -B computations/prime_window.py
+~~~
+
+[Type II enumeration](type_ii.py) checks complete ordered lists against the direct equation search in [Section 4](../papers/type-ii.md). It finds 1905 triples for 168 primes below 1000, including 2. The six classes through 30000 give 1269 triples for 83 primes with 11 equality cases. The ranges overlap. The optional argument lists the triples for one small prime followed by its count. Both searches use elementary loops and are impractical at large inputs.
+
+The [prime regression case](prime-window.md) is separate. It uses a partial search for witnesses and supplies its own primality certificate. See the linked explanation for CSV export, a checksum and the exact limits of the tested algorithm.
+
+## Historical height data
+
 The **625 listed primes**, the **historical interval counts** and a **fresh exhaustive search** have different evidential status. The first two commands below need only Python 3.9 or later. Run them from the repository root with assertions enabled. None of these programs writes to the data directory.
 
 ~~~sh

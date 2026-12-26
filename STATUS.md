@@ -1,9 +1,15 @@
 # Evidence and scope
 
-The [research note](papers/short-witnesses.md) fixes the notation. The formal files live in the separate project [Arksine06/erdos-straus-lean](https://github.com/Arksine06/erdos-straus-lean). See the [declaration map](lean/README.md).
+The [counting note](papers/type-ii.md) and the [height note](papers/short-witnesses.md) each fix their own notation. The formal files live in the separate project [Arksine06/erdos-straus-lean](https://github.com/Arksine06/erdos-straus-lean). See the [declaration map](lean/README.md).
 
 | Statement | Evidence | Limits |
 |---|---|---|
+| Strict Type II triples at a prime | Proposition 1 and Lean `Oriented.equivalent` | Both sets may be empty |
+| Congruence and finite divisor sum | Lean `Oriented.modulus` under $D+1=4w$, then a paper deduction | The sum and its evaluation are outside the Lean statement |
+| Six-class bound on $x$ and equality for a given triple | Proposition 2 and Lean `Completion.six` | Type II only |
+| Existence and uniqueness of an equality triple when $p\equiv8\pmod{11}$ within the six classes | Paper corollary with explicit construction | Infinitely many examples also use Dirichlet's theorem |
+| Enumeration at small primes | [Two independent loops](computations/type_ii.py) | All primes below 1000 and six-class primes through 30000 |
+| 794-digit prime, a million misses and 284 solutions | [Certificate and integer checks](computations/prime-window.md) | One program revision and a lower bound on the solution count |
 | Ordered problem and prime reduction | Lean equivalence with a local copy of the upstream target | A reduction still needs a prime argument |
 | Short witness implies three ordered denominators | Section 1 and Lean | The hypothesis supplies a witness |
 | Exact comparison of $J$ and $Q_3$ | Section 2, a deduction from previously described representations | Paper proof |
@@ -24,6 +30,6 @@ Each row below starts with the **same integer-height exception list** filtered a
 
 Among the 47, the largest prime is $159727681$, with $Q_3=1289$ and $J=881$. The largest value of $J^3/p$ on the list is $29^3/2521$. All 625 rows have $Q_3^2<p$. Since $J\le Q_3$, an input outside a **complete** integer-exception list cannot create a rational-height exception. This last inference is where completeness enters.
 
-## What has been checked locally
+## Historical checks on the height data
 
 We ran the Python verifier and an independent scan of the prefix through $10^7$. We also replayed the two band searches through $10^{12}$ and the first interval through $10^{15}$ with the CPU sieve. These reproduced the 625 integer exceptions in that prefix. For the remaining 999 intervals we used archived records. The companion project has been checked using its pinned dependencies and local build artifacts. The [proof workflow](https://github.com/Arksine06/erdos-straus-lean/actions/workflows/check.yml) records the remote build and the upstream comparison for each tested revision.

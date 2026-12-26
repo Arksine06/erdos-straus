@@ -1,5 +1,9 @@
 # Open questions
 
+## Can one force a first solution?
+
+The [strict Type II count](papers/type-ii.md) can be evaluated for any given prime by finite search. Showing it is positive on an entire class of primes requires an additional argument. Even a zero Type II count leaves Type I available. The bound on the first denominator restricts solutions that already exist. A [failed search window](computations/prime-window.md) can coexist with many solutions.
+
 ## Does a short witness always exist?
 
 For each prime $p\equiv1\pmod4$, does some $2\le A<p$ satisfy $(A/p)=-1$ and $((-p)\bmod A)\mid A+1$? A positive answer would suffice for the ordered target through the prime reduction. A failure of this test alone would leave other ways of decomposing $4/p$ available.

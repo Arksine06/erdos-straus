@@ -1,6 +1,36 @@
 # Guide to the Lean companion
 
-The companion project is [Arksine06/erdos-straus-lean](https://github.com/Arksine06/erdos-straus-lean). Use its module index and pinned toolchain. This directory maps the [paper](../papers/short-witnesses.md) to selected declarations. All names below are relative to the namespace `ErdosStraus`.
+The companion project is [Arksine06/erdos-straus-lean](https://github.com/Arksine06/erdos-straus-lean). Use its module index and pinned toolchain. The v0.2.0 map uses [commit 21f710b](https://github.com/Arksine06/erdos-straus-lean/tree/21f710b854fafaa7a9feebafdad79700848c5b84) with Lean 4.33.1 and mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The [upstream check](https://github.com/Arksine06/erdos-straus-lean/blob/21f710b854fafaa7a9feebafdad79700848c5b84/scripts/check-upstream.py) compares the target type with [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/28503fd490f4419ab2301b0503d9223ed764ef8a/FormalConjectures/ErdosProblems/242.lean#L39-L43), imports 93 modules and checks 422 selected axiom reports. Reproduction commands are in the [companion README](https://github.com/Arksine06/erdos-straus-lean/blob/21f710b854fafaa7a9feebafdad79700848c5b84/README.md).
+
+## Strict Type II triples
+
+The [counting note](../papers/type-ii.md) uses the same $x,w,z,u$ as [Oriented.lean](https://github.com/Arksine06/erdos-straus-lean/blob/21f710b854fafaa7a9feebafdad79700848c5b84/Oriented.lean). The variable $z$ is the multiplier of the last denominator. The equivalence in Lean is an existence statement about a bijection.
+
+| Declaration | Scope |
+|---|---|
+| `ErdosStraus.Oriented.modulus` | Squarefree $c$, positive $i$, $D+1=4w$. Converts $ci^2\mid w^2$ to $4ci\mid D+1$ |
+| `ErdosStraus.Oriented.orientation` | For $u,w>0$, $4xw=pw+x+u$ and $xw=uz$, the cutoff $4u<p$ is equivalent to $w<z$ |
+| `ErdosStraus.Oriented.forward` | A row produces a strict Type II solution with $xw=uz$ |
+| `ErdosStraus.Oriented.ordered` | A row suffices for the ordered target at that input |
+| `ErdosStraus.Oriented.backward` | Every strict Type II solution for prime $p$ yields a row |
+| `ErdosStraus.Oriented.equivalent` | For prime $p$, an equivalence of rows and solutions preserving $w$ and $xw=uz$ |
+
+[Completion.lean](https://github.com/Arksine06/erdos-straus-lean/blob/21f710b854fafaa7a9feebafdad79700848c5b84/Completion.lean) writes $X=x$ and $d=(4X-p)w-X=u$. Its equation casts $p$ and $w,z$ to rationals before multiplying. The other file casts the natural products. These expressions agree by the cast law for multiplication. The two modules prove their results separately. In the note $w<z$ implies the weaker order assumed by `six`.
+
+| Declaration | Scope |
+|---|---|
+| `ErdosStraus.Completion.necessary` | For prime $p$, $p\nmid X$, $X,w>0$, $w\le z$ and the equation, derives `Test` and $dz=Xw$ |
+| `ErdosStraus.Completion.sufficient` | For prime $p\equiv1\pmod4$ and $w>0$, the test yields a strict completion unique among $z\ge w$ |
+| `ErdosStraus.Completion.criterion` | Combines these directions at $p\equiv1\pmod4$ for prime $p$, $X,w>0$, $p\nmid X$ |
+| `ErdosStraus.Completion.sharp` | The test, $p>52$ and $w\ge3$ suffice for the bound and equality criterion |
+| `ErdosStraus.Completion.six` | Adds the six residue classes to the assumptions of `necessary` and obtains $w\ge3$, $11X\le3p+9$ and equality exactly at $w=3,d=9$ |
+| `ErdosStraus.Completion.stress` | Separate numerical example on input $5374009$ |
+
+The divisor sum, the classification of primes admitting an equality triple, and infinite occurrence are paper deductions. The Python checks, including the 794-digit case, have no Lean certification here. Neither the count nor the bound proves universal existence.
+
+## Short witnesses
+
+The remaining entries map the [height note](../papers/short-witnesses.md) to declarations relative to the namespace `ErdosStraus`.
 
 | Module and declaration | What it establishes |
 |---|---|
