@@ -2,6 +2,17 @@
 
 These references identify the statements used or compared in the [note](papers/short-witnesses.md). The note supplies its own proofs. It does not require conjectural estimates, unpublished numerical tables or a hypothesis on zeros of L-functions.
 
+## Dependencies of the v0.3.0 notes
+
+The notes cite individual statements where used. Their roles differ.
+
+- [Signed sums](papers/signed-sums.md) credits the signed-divisor approach in [centl](https://github.com/nightwarelabz/centl/blob/6cb70242a392e8589779323e6df76f9f0e3c06a0/research/erdos-straus/BINARY-R-KNESER-DEFECT.md), the [fixed-shift work of Hughes](https://github.com/mathdiscoveries/erdos-straus-type-ii/blob/2a501a4893cb000d659893df22f6b628ed680dea/README.md) and the classical divisible-code criterion of Ward as described by [Kurz](https://arxiv.org/abs/2311.01947). The noncyclic classification uses a direct subset-sum argument. The shifted parity calculation is given in full.
+- [Rational descent](papers/rational-descent.md) uses [Cao, Demarche and Xu, Theorem 1.5](https://arxiv.org/pdf/1604.02709#page=3), together with the comparison and Brauer group references in that note. [Bright and Loughran](https://arxiv.org/pdf/1908.02526v2#page=2) give earlier integer sign conditions.
+- [One local replacement](papers/one-place.md) uses the descent note for each individual family. It derives the uniform coverage estimate using [Pomerance and Weingartner](https://arxiv.org/pdf/2511.16817v2#page=6) and [Elsholtz and Tao, Proposition 1.4](https://arxiv.org/pdf/1107.1010v6#page=6).
+- [Three tests](papers/three-tests.md) uses the [integer-power theorem in our earlier Lean library](https://github.com/Arksine06/erdos-straus-lean/blob/21f710b854fafaa7a9feebafdad79700848c5b84/FractionPowerBound.lean#L177-L190) for the small-input window. Its interval count uses [Thorner and Zaman, Theorem 1.1](https://arxiv.org/pdf/2108.10878v2#page=1), retaining the possible exceptional zero.
+
+For context on a different counting question, [math-notes-1729, Theorem 1.1](https://github.com/math-notes-1729/mean-counts/blob/f99b0c6cbc8dad12c48e27f0271f0871e71e915b/averages.tex#L63-L110) states a Type I upper bound of order $X\log^2 X$ with a maximum over numerators inside the prime sum. That paper fixes the divisible position and allows ties. We record this earlier statement without claiming priority, relying on its proof or certifying its full argument.
+
 ## Problem and target
 
 * [Erdős problem 242](https://www.erdosproblems.com/242) gives the problem context.

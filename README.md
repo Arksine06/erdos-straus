@@ -1,8 +1,35 @@
 # Erdős–Straus decompositions and short witnesses
 
-**Arksine** · Version 0.2.0 · [Citation](CITATION.cff)
+**Arksine** · Version 0.3.0 · [Citation](CITATION.cff)
 
-For [Erdős problem 242](https://www.erdosproblems.com/242) we study two questions. How can one list the strictly ordered Type II solutions at a prime without repeats? How small can a sufficient witness be? **The universal existence question remains open in this work.**
+[Erdős problem 242](https://www.erdosproblems.com/242) asks whether every integer $n>2$ admits a decomposition
+
+$$
+\frac4n=\frac1x+\frac1y+\frac1z,\qquad 0<x<y<z
+$$
+
+in integers. **The universal existence question remains open in this work.**
+
+## When a search fails
+
+Fix a prime $p$ and a first denominator $x$. Can a failed search for $y,z$ be explained by one missing residue? Could several tests fail together even when there are many solutions? Four notes address these questions from different directions.
+
+| Read | Result | What remains open |
+|---|---|---|
+| [Aperiodic signed sums](papers/signed-sums.md) | A list of $n$ nonzero entries with aperiodic signed support in a noncyclic finite abelian group of order at most $4n+2$ misses exactly one point. Three configurations occur. | Which primes supply a successful row? |
+| [Rational descent with a prescribed gcd](papers/rational-descent.md) | For the two ordered types under the stated hypotheses, local square tests and a sign characterize descent. For $4/1201$, both types pass at gcd 13, yet no integral triple has that gcd. | How can one force an integral triple? |
+| [Replacing one local point](papers/one-place.md) | In specified progressions, a square change of numerator can preserve the local tests while eliminating all integer solutions. | The numerator varies. The case of a fixed numerator four is still open. |
+| [Three tests on the same primes](papers/three-tests.md) | A fixed finite list of two-denominator formulas, transfers from small inputs and the next-multiple tests can all miss on primes with many solutions of both types. | Searches outside those three classes remain possible. |
+
+**An example to check first.** For $p=12917$ and $x=3245$, the row modulus $4x-p$ is 63. Quotienting by the wrong subgroup suggests a solution. The [direct divisor check](computations/check_rows.py) shows exactly which residues are missing and checks all 81 divisors.
+
+~~~sh
+python -B computations/check_rows.py
+python -B computations/check_groups.py
+python -B computations/check_obstructions.py
+~~~
+
+These are finite checks. The [Lean guide](lean/README.md) identifies the growth, parity, scaling and counting statements verified in the companion library. The four main arguments are paper proofs. See the [scope table](STATUS.md), [prior work](REFERENCES.md) and [open questions](FRONTIER.md).
 
 ## Counting strict Type II solutions
 
@@ -71,6 +98,8 @@ The first command checks all supplied rows and the historical interval index. Fo
 ## Provenance
 
 AI agents contributed to the conception, derivations, writing, code, Lean proofs, computation and separate review passes. These checks are not human peer review. The short criterion and the common obstruction have public antecedents in [pasky's work](REFERENCES.md). The note spells out the specialization that controls the Type II modulus and both heights. No claim of priority or peer review is made. Please cite the specific revision and identify any data or proof you use.
+
+We make no claim of priority for the Type II parametrization. A separate AI-assisted review rederived the strict ordering criterion and the six-class bound from the equation. An independently implemented verifier recovered the same 284 triples for the prime test case. The count is a lower bound.
 
 ## Licensing
 

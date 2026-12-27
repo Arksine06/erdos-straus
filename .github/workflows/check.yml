@@ -25,3 +25,9 @@ jobs:
         run: python -B computations/type_ii.py
       - name: Verify the fixed-window prime regression case
         run: python -B computations/prime_window.py
+      - name: Check signed sums and ternary stabilizers
+        run: python -B computations/check_groups.py
+      - name: Compare signed products with the complete row divisor lists
+        run: python -B computations/check_rows.py
+      - name: Check denominator scaling and finite obstructions
+        run: python -B computations/check_obstructions.py

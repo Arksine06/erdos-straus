@@ -1,6 +1,24 @@
 # Guide to the Lean companion
 
-The companion project is [Arksine06/erdos-straus-lean](https://github.com/Arksine06/erdos-straus-lean). Use its module index and pinned toolchain. The v0.2.0 map uses [commit 21f710b](https://github.com/Arksine06/erdos-straus-lean/tree/21f710b854fafaa7a9feebafdad79700848c5b84) with Lean 4.33.1 and mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The [upstream check](https://github.com/Arksine06/erdos-straus-lean/blob/21f710b854fafaa7a9feebafdad79700848c5b84/scripts/check-upstream.py) compares the target type with [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/28503fd490f4419ab2301b0503d9223ed764ef8a/FormalConjectures/ErdosProblems/242.lean#L39-L43), imports 93 modules and checks 422 selected axiom reports. Reproduction commands are in the [companion README](https://github.com/Arksine06/erdos-straus-lean/blob/21f710b854fafaa7a9feebafdad79700848c5b84/README.md).
+The companion project is [Arksine06/erdos-straus-lean](https://github.com/Arksine06/erdos-straus-lean). Use its module index and pinned toolchain. The v0.3.0 map uses [commit 439d954](https://github.com/Arksine06/erdos-straus-lean/tree/439d9543b0458fdedbe74ee50934aa163ee812ce) with Lean 4.33.1 and mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The [upstream check](https://github.com/Arksine06/erdos-straus-lean/blob/439d9543b0458fdedbe74ee50934aa163ee812ce/scripts/check-upstream.py) compares the target type with [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/28503fd490f4419ab2301b0503d9223ed764ef8a/FormalConjectures/ErdosProblems/242.lean#L39-L43), imports 96 modules and checks 458 selected axiom reports. Reproduction commands are in the [companion README](https://github.com/Arksine06/erdos-straus-lean/blob/439d9543b0458fdedbe74ee50934aa163ee812ce/README.md).
+
+## Signed sums and divisibility
+
+The names below are relative to `ErdosStraus`. Follow the source links for the hypotheses and proofs. The [complete list](https://github.com/Arksine06/erdos-straus-lean/blob/439d9543b0458fdedbe74ee50934aa163ee812ce/scripts/check-upstream.py) adds 36 named declarations including supporting lemmas.
+
+| Declaration | Exact use |
+|---|---|
+| [SignedGrowth.signed_eq](https://github.com/Arksine06/erdos-straus-lean/blob/439d9543b0458fdedbe74ee50934aa163ee812ce/SignedGrowth.lean#L267) | The difference of two copies of the ordinary subset sumset equals the signed support |
+| [SignedGrowth.signed_card](https://github.com/Arksine06/erdos-straus-lean/blob/439d9543b0458fdedbe74ee50934aa163ee812ce/SignedGrowth.lean#L346) | Nonzero entries and an aperiodic signed support give at least $2n+1$ points |
+| [SignedGrowth.bounds](https://github.com/Arksine06/erdos-straus-lean/blob/439d9543b0458fdedbe74ee50934aa163ee812ce/SignedGrowth.lean#L272) | With a finite nontrivial group, initial pair lying in no common cyclic subgroup, remaining entries nonzero and signed support aperiodic, $2n\le \#P\le \#G/2$ |
+| [TernaryParity.zero_iff](https://github.com/Arksine06/erdos-straus-lean/blob/439d9543b0458fdedbe74ee50934aa163ee812ce/TernaryParity.lean#L59) | Even evaluation weight for every point is equivalent to even multiplicity of each nonzero ternary additive map up to sign |
+| [CommonDivisor.scale and restrict](https://github.com/Arksine06/erdos-straus-lean/blob/439d9543b0458fdedbe74ee50934aa163ee812ce/CommonDivisor.lean#L15) | Strict solutions for $km/p$ correspond to those for $k/p$ with all denominators divisible by $m>0$ |
+| [CommonDivisor.product and spread](https://github.com/Arksine06/erdos-straus-lean/blob/439d9543b0458fdedbe74ee50934aa163ee812ce/CommonDivisor.lean#L41) | The two-term factor identity and a sufficient exchange of a pair |
+| [CommonDivisor.injective](https://github.com/Arksine06/erdos-straus-lean/blob/439d9543b0458fdedbe74ee50934aa163ee812ce/CommonDivisor.lean#L91) | For a strict pair of maximal sum, divisors of a common divisor of $y,z,N$ are distinct modulo $h$ |
+| [CommonDivisor.exchange_iff](https://github.com/Arksine06/erdos-straus-lean/blob/439d9543b0458fdedbe74ee50934aa163ee812ce/CommonDivisor.lean#L112) | The two-term exchange criterion in lowest terms |
+| [FractionPowerBound.rationalUniform](https://github.com/Arksine06/erdos-straus-lean/blob/439d9543b0458fdedbe74ee50934aa163ee812ce/FractionPowerBound.lean#L177-L190) | Earlier bound for the entire finite set of weakly ordered positive triples, with the constant uniform in the two inputs |
+
+The [signed-sum note](../papers/signed-sums.md) chooses the initial pair and completes the classification, complement count and stabilizer proof on paper. The [descent criterion](../papers/rational-descent.md) and [one-place theorem](../papers/one-place.md) rely on external geometric or analytic results. The [three-test argument](../papers/three-tests.md) takes roots in the last row of this table and sums over small inputs. The simultaneous theorem, its progression estimates and the examples have no complete Lean formalization in this project.
 
 ## Strict Type II triples
 

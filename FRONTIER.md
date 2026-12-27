@@ -1,5 +1,11 @@
 # Open questions
 
+## From one row to an arbitrary input
+
+The [signed-sum theorem](papers/signed-sums.md) describes a group built from the actual prime factors of $px$ for one value of $x$. It provides no mechanism forcing a suitable quotient or an attained target as $x$ varies for a fixed prime. The [three tests](papers/three-tests.md) even fail together on some primes that have many solutions. An existence argument could still use information outside those tests.
+
+The [descent criterion](papers/rational-descent.md) leaves a second gap. Local points passing descent can lack a global integral solution of the prescribed content. The [one-place construction](papers/one-place.md) changes the numerator, so it cannot supply a counterexample at numerator four.
+
 ## Can one force a first solution?
 
 The [strict Type II count](papers/type-ii.md) can be evaluated for any given prime by finite search. Showing it is positive on an entire class of primes requires an additional argument. Even a zero Type II count leaves Type I available. The bound on the first denominator restricts solutions that already exist. A [failed search window](computations/prime-window.md) can coexist with many solutions.

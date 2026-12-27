@@ -1,5 +1,19 @@
 # Reproducing the finite computations
 
+## Fixed rows, finite groups and changes of numerator
+
+Run from the repository root with Python 3.12 and assertions enabled. No additional packages are needed.
+
+~~~sh
+python -B computations/check_rows.py
+python -B computations/check_groups.py
+python -B computations/check_obstructions.py
+~~~
+
+- [Rows](check_rows.py) compares signed products against all divisors of $(px)^2$. The three empty rows require 81, 81 and 243 divisors respectively. The positive control at $p=1009,H=3$ has four strict Type I triples and two strict Type II triples.
+- [Groups](check_groups.py) checks all noncyclic invariant-factor lists of order at most $4n+2$ for $1\le n\le5$. Entries are nonzero. Up to independent signs and permutation, 29,003 lists in eleven groups give 43, 16 and 6 instances of the respective shapes. The ternary check covers ranks zero through three and lengths zero through six, including zero columns, for 39,257 lists. A separate rank-four example has a nontrivial stabilizer.
+- [Obstructions](check_obstructions.py) tests the examples in [rational descent](../papers/rational-descent.md) and [one local replacement](../papers/one-place.md). It also illustrates the restrictions in [three tests](../papers/three-tests.md) on one input. The finite lists in that example have no asymptotic interpretation.
+
 ## Counting and the prime regression case
 
 From the repository root, use Python 3.12 with the standard library.

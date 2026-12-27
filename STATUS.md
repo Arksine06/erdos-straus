@@ -1,5 +1,20 @@
 # Evidence and scope
 
+## What the new notes establish
+
+| Argument | Evidence | Boundary |
+|---|---|---|
+| [Noncyclic classification](papers/signed-sums.md) | Paper proof, Lean growth bounds and small-group enumeration | The list must be aperiodic with $d\le 4n+2$ |
+| [Ternary complement and stabilizer](papers/signed-sums.md) | Paper proof, Lean parity criterion and finite checks | Entries have first coordinate one and $(1,0)$ is missing in the formula |
+| [Fixed rows](papers/signed-sums.md) | Factorization identity and full divisor enumeration in three empty rows and a positive control | The full stabilizer is used to lift a projected hit |
+| [Rational descent](papers/rational-descent.md) | Paper proof using the cited geometric theorems, plus finite counts | Ordered valuations, gcd constraints and an assigned positive real point. A prescribed family must meet the square tests |
+| [One local replacement](papers/one-place.md) | Paper proof with a separate uniform count for represented primes | Relative density within the specified progression, varying numerator. Descent is checked separately for each family |
+| [Simultaneous failures](papers/three-tests.md) | Paper proof using the earlier Lean integer-power bound and an explicit prime distribution estimate | The list is fixed before the prime. A transfer preserves a scaled partial sum. The next multiple has a specified form |
+
+The two progressions used in the last two notes differ. No intersection of their conclusions is claimed. See the [Lean map](lean/README.md) for exact hypotheses.
+
+## Earlier notes
+
 The [counting note](papers/type-ii.md) and the [height note](papers/short-witnesses.md) each fix their own notation. The formal files live in the separate project [Arksine06/erdos-straus-lean](https://github.com/Arksine06/erdos-straus-lean). See the [declaration map](lean/README.md).
 
 | Statement | Evidence | Limits |
