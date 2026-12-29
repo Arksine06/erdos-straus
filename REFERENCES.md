@@ -2,6 +2,10 @@
 
 Each section identifies the results used or compared in the corresponding notes. The [short-witness note](papers/short-witnesses.md) supplies its own proofs. It does not require conjectural estimates, unpublished numerical tables or a hypothesis on zeros of L-functions.
 
+## Lean proof dependencies in v0.4.1
+
+The [signed interval estimate](https://github.com/Arksine06/erdos-straus-lean/blob/v0.4.1/IntervalTransfer.lean) uses [Kandukoori, Ramesh and Kumar's residue-class lower bound](https://github.com/sushaan-k/erdos-straus-lean/blob/f6c99eaaca6ec7a7226a7a16bef1cd2b09e36660/ErdosStraus/Counting/Transfer.lean#L365-L398). The proof appears in [KRKResidue.lean](https://github.com/Arksine06/erdos-straus-lean/blob/v0.4.1/KRKResidue.lean) with separate imports and namespace under [Apache 2.0](https://github.com/Arksine06/erdos-straus-lean/blob/v0.4.1/LICENSE-Apache-2.0.txt). The three exceptional-set estimates are still paper results. The [Lean guide](lean/README.md) specifies the scope of the new modules.
+
 ## Pairs and residues in v0.4.0
 
 - [Bello Hernández, Benito and Fernández, *On Egyptian fractions*, equation (3)](https://arxiv.org/pdf/1010.2035v2#page=2) gives the family containing the parameters in the [spacing theorem](papers/paired-solutions.md). In their notation set $\alpha+1=x/w$, $4\beta+3=H$ and $4\gamma+3=(4w+1)/H$. Here $4\mid\alpha+1$. The note recovers the parameter from both differences and proves an interval free of other normalized gaps under the stated restrictions.

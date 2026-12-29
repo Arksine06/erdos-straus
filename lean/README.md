@@ -1,14 +1,30 @@
 # Guide to the Lean companion
 
-## Paired solutions and residues in v0.4.0
+## Paired solutions and finite estimates in v0.4.1
 
-The [v0.4.0 module guide](https://github.com/Arksine06/erdos-straus-lean/blob/v0.4.0/MODULES.md#paired-solutions-in-v040) lists eight added modules with 27 theorems and five definitions. The [companion](https://github.com/Arksine06/erdos-straus-lean/tree/v0.4.0) imports 104 modules and checks 490 selected declarations, including earlier work. Names below omit the `ErdosStraus` prefix.
+The [companion](https://github.com/Arksine06/erdos-straus-lean/tree/v0.4.1) imports 114 modules and checks 543 selected axiom reports. The [module guide](https://github.com/Arksine06/erdos-straus-lean/blob/v0.4.1/MODULES.md#spacing-and-finite-estimates-in-v041) lists the ten new modules. Names below omit the `ErdosStraus` prefix.
 
-- [ExactSpacing.characterize](https://github.com/Arksine06/erdos-straus-lean/blob/v0.4.0/ExactSpacing.lean) proves the existence equivalence in [Theorem 1](../papers/paired-solutions.md) with the strict rational equation. It assumes primality, $0<H<p$ and $H+p=4x$. [ReverseSpacing.back](https://github.com/Arksine06/erdos-straus-lean/blob/v0.4.0/ReverseSpacing.lean) recovers $D=pw$ and $x=4wt$. The paper also identifies the types and proves uniqueness for each pair.
-- [GapBound.window and GapBound.bound](https://github.com/Arksine06/erdos-straus-lean/blob/v0.4.0/GapBound.lean) give $6H<p$ in the stated range and the inequality $16mn<(m-pj)^2$ under the normalized hypotheses. The paper supplies the parameters, the bound $8m\le p+H$, positivity of $n$ and the formula for $G$. The full gap theorem still depends on these steps.
-- For the [residue note](../papers/row-obstructions.md), [RowSigns](https://github.com/Arksine06/erdos-straus-lean/blob/v0.4.0/RowSigns.lean) checks the interval union and divisor tests for $3,7,15$. [ExponentLift](https://github.com/Arksine06/erdos-straus-lean/blob/v0.4.0/ExponentLift.lean) checks exponent correction and the obstruction modulo $12$. The general group argument, the factor list modulo $35$ and the passage from these tests to solutions are given on paper.
+### The spacing theorems
 
-The [analytic estimates for many rows](../papers/many-rows.md) are paper proofs. The companion contains no formalization of the conditional mean, transfer to integers, repeated-row estimate or asymptotic constants.
+- [PairBijection.equivalence](https://github.com/Arksine06/erdos-straus-lean/blob/v0.4.1/PairBijection.lean) proves the bijection in [Theorem 1](../papers/paired-solutions.md). The hypotheses are primality, $0<H<p$ and $H+p=4x$. The inverse sends a pair to $D/p$. The same file proves $x=4wt$ and identifies the two types.
+- [MixedGap.separation](https://github.com/Arksine06/erdos-straus-lean/blob/v0.4.1/MixedGap.lean) proves Theorem 2 from the two original strict solutions, their types and the window assumptions. It builds the indices and parameters internally. The rational identity used is $Gmn=(m-pj)^2$.
+- [MixedGap.pair_iff and threshold_iff](https://github.com/Arksine06/erdos-straus-lean/blob/v0.4.1/GapThreshold.lean) give the exact form of each qualifying pair and the row test for every real $1\le T\le16$. These statements do not guarantee a qualifying row for every prime.
+
+### Counting distinct rows
+
+The [analytic note](../papers/many-rows.md) gives three asymptotic bounds. The following steps are machine checked.
+
+| Section | Lean result | Hypotheses and conclusion |
+|---|---|---|
+| 6 | [SwitchMoment.averaged_ranges](https://github.com/Arksine06/erdos-straus-lean/blob/v0.4.1/SwitchMoment.lean) | The first inequality in (4) for finite product distributions with scores in $[0,1]$. |
+| 6 | [IntervalTransfer.systems](https://github.com/Arksine06/erdos-straus-lean/blob/v0.4.1/IntervalTransfer.lean) | For a signed expansion into intersections of congruences with coefficient magnitudes at most one, the error against a positive common period divisible by every modulus is at most the number of terms. Uses an [attributed counting lemma](../REFERENCES.md#lean-proof-dependencies-in-v041). |
+| 7 | [RowPairs.extract](https://github.com/Arksine06/erdos-straus-lean/blob/v0.4.1/RowPairs.lean) | From $N$ hits assigned to $R$ rows and $N-R\ge2s$, extract $s$ same-row pairs with $2s$ distinct hits. |
+
+The arithmetic event construction, the conditional law on the period, the prime sums, the application of the transfer estimate to the expanded square, the tail estimates and the asymptotic constants are still paper arguments.
+
+### Residue tests
+
+For the [residue note](../papers/row-obstructions.md), [RowSigns](https://github.com/Arksine06/erdos-straus-lean/blob/v0.4.1/RowSigns.lean) checks the interval union and divisor tests for $3,7,15$. [ExponentLift](https://github.com/Arksine06/erdos-straus-lean/blob/v0.4.1/ExponentLift.lean) checks exponent correction and the obstruction modulo $12$. The general group argument, the factor list modulo $35$ and the passage from these tests to solutions are given on paper.
 
 ## Historical verification through v0.3.0
 

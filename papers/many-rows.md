@@ -32,7 +32,7 @@ $$
 
 Each line gives a separate bound. The last two trade off the number of first denominators guaranteed against the size of the exceptional set. Even a row containing many solutions is counted once. In the first line, $H^2\le2p$ and $\delta W\ge2$ eventually. Thus outside that exceptional set there are at least two distinct rows with both types inside the square-root window.
 
-We give no numerical starting point. The bounds allow individual exceptions, including a prime with no solution. The estimates are paper proofs.
+We give no numerical starting point. The bounds allow individual exceptions, including a prime with no solution. The asymptotic estimates are paper proofs. [Lean checks three finite steps](../lean/README.md) in Sections 6 and 7, covering the second moment under a product law, the transfer of a signed sum of congruence indicators and the extraction of disjoint pairs.
 
 **Method.** Count usable large primes $q$ in an auxiliary congruence construction. Each $q$ determines at most one successful row for a given input. Different $q$ can still select the same row. Sections 3–5 estimate conditional means on a complete period, Section 6 transfers a polynomial second moment to integers in the interval, and Section 7 bounds repeated rows. Section 8 verifies the constants.
 
@@ -417,4 +417,4 @@ Since $C_r=C_1+(\sum_j a_j)\log r$, we obtain the following lower bounds. The du
 
 The last bound exceeds $0.154$ by $4.0743\cdot10^{-7}$. Each margin is fixed, so the $o(1)$ in (6) can be absorbed for sufficiently large $X$. This completes the proof.
 
-**Verification.** Separate AI-assisted reviews checked the construction, the large-prime averages, the transfer, the multiplicity argument and the rational comparisons. The estimates in this note are outside the [Lean verification](../lean/README.md). In the paired case Lean checks the underlying equivalence for a fixed row.
+**Verification.** Separate AI-assisted reviews checked the construction, the large-prime averages, the transfer, the multiplicity argument and the rational comparisons. [Lean](../lean/README.md) proves the fixed-row bijection and gap theorem, the first inequality of (4) for finite product distributions, a signed discrepancy estimate for congruence systems and the extraction of disjoint pairs in Section 7. Identifying the arithmetic model, estimating the means, expanding and counting the terms, and deriving the three asymptotic bounds remain paper arguments.

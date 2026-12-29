@@ -1,11 +1,11 @@
 # Evidence and scope
 
-## Pairs and residues in v0.4.0
+## Pairs and residues through v0.4.1
 
 | Argument | Evidence | Boundary |
 |---|---|---|
-| [Exact spacing](papers/paired-solutions.md) | Lean proves existence in both directions for the original strict equation. The note proves uniqueness and the type labels. | A fixed row with $0<H=4x-p<p$. This criterion can fail in a mixed row. |
-| [Gap above one](papers/paired-solutions.md) | Paper proof from the two indices. Lean checks the window estimate and the final integer inequality. | One solution of each type in the same row, $p\equiv1\pmod{24}$ prime and $H^2\le2p$. No optimality claim. |
+| [Exact spacing](papers/paired-solutions.md) | Lean gives an explicit bijection from divisor witnesses to strict solution pairs, recovers the witness and proves the type labels. | A fixed row with $0<H=4x-p<p$. This criterion can fail in a mixed row. |
+| [Gap above one](papers/paired-solutions.md) | Lean proves $G=1$ or $G>16$ from the two strict solutions and their types. It identifies the qualifying pairs and rows for every real $1\le T\le16$. | One solution of each type in the same row, $p\equiv1\pmod{24}$ prime and $H^2\le2p$. No optimality claim. |
 | [Available powers of two](papers/row-obstructions.md) | Paper criterion. Lean checks the interval union and divisor implications at $3,7,15$. | Necessity of each separate interval requires the stated factorization. The conclusion at $15$ guarantees at least one type. |
 | [Missing half-turn](papers/row-obstructions.md) | Paper proof with formal arithmetic lemmas, including the exponent obstruction modulo $12$. | Requires the direct product and actual occurrences. The example excludes a single first denominator. |
 
@@ -13,7 +13,7 @@ The [Lean map](lean/README.md) links the assertions above to their formal scope.
 
 ### Distribution of the rows
 
-The [analytic note](papers/many-rows.md) proves three bounds on primes with too few distinct first denominators. The paired construction uses the fixed-row result above. The Type II construction uses its own explicit denominators. The proof uses Bombieri–Vinogradov and estimates repeated hits across all prime ranges before counting rows. Its constants and windows are in the theorem and Section 8. The estimates are paper proofs for sufficiently large intervals, with no numerical starting point or conclusion for every input.
+The [analytic note](papers/many-rows.md) proves three bounds on primes with too few distinct first denominators. The paired construction uses the fixed-row result above. The Type II construction uses its own explicit denominators. The proof uses Bombieri–Vinogradov and estimates repeated hits across all prime ranges before counting rows. Its constants and windows are in the theorem and Section 8. The [finite Lean results](lean/README.md) cover the second moment under a product law, the transfer of signed congruence sums and the extraction of disjoint pairs. The estimates are paper proofs for sufficiently large intervals, with no numerical starting point or conclusion for every input.
 
 ## Four notes from v0.3.0
 

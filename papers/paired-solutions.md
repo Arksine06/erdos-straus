@@ -151,4 +151,4 @@ The [companion note](row-obstructions.md) looks at which divisors are available 
 
 ## Verification and provenance
 
-The [Lean guide](../lean/README.md) records the existence equivalence in Theorem 1 and the final inequalities for Theorem 2. The bijection as a counting statement, the classification by type and the reduction from actual solutions to (5) are paper arguments. An independent AI-assisted review rederived the identities and inequalities. We make no priority claim. See [sources and scope](../REFERENCES.md).
+The [Lean guide](../lean/README.md) links both theorems to proofs starting with the strict rational equation. The formalization includes the explicit bijection, the type labels, the identity $Gmn=(m-pj)^2$ and the row test for real $1\le T\le16$. A separate AI-assisted review checked the statements against the original coordinates and counted the denominators divisible by $p$ directly. We make no priority claim. See [sources and scope](../REFERENCES.md).

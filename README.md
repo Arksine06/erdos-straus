@@ -1,6 +1,6 @@
 # Erdős–Straus decompositions and short witnesses
 
-**Arksine** · Version 0.4.0 · [Citation](CITATION.cff)
+**Arksine** · Version 0.4.1 · [Citation](CITATION.cff)
 
 [Erdős problem 242](https://www.erdosproblems.com/242) asks whether every integer $n>2$ admits a decomposition
 
@@ -24,13 +24,13 @@ This condition picks out a [known parameter family](REFERENCES.md). We recover $
 
 [Which residues can the divisors actually reach?](papers/row-obstructions.md) gives two intervals of exponents for constructing solutions and explains a failure modulo $35$. The prime factors generate the full unit group, but two copies of $3$ leave one required exponent out of reach.
 
-[Lean proves the existence equivalence](lean/README.md) and checks parts of the gap and residue arguments. The reduction to the gap inequality is a paper proof.
+[Lean proves both spacing theorems](lean/README.md) from the strict rational equation. The proof gives an explicit bijection, determines both types and shows that every real threshold from $1$ through $16$ selects exactly the same mixed pairs. The residue tests have separate, partial formalizations.
 
 ## How often do such rows occur?
 
 The [analytic note](papers/many-rows.md) counts **distinct first denominators** for primes $X<p\le2X$ with $p\equiv1\pmod4$. Write $V=\log X$. For sufficiently large $X$, outside $O(X\exp(-0.054 V^{2/3}))$ exceptions, each such prime has at least $0.001 V^{2/3}$ paired rows with $H\le\exp(1.5968 V^{1/3})$.
 
-For rows containing Type II solutions the note gives two further estimates with $H\le\exp(8 V^{1/4})$. They trade off the number of rows guaranteed against the number of exceptions. The proof counts each row once even if several large primes produce it. These asymptotic bounds still allow individual exceptions. See the [evidence table](STATUS.md), [prior work](REFERENCES.md) and [remaining questions](FRONTIER.md).
+For rows containing Type II solutions the note gives two further estimates with $H\le\exp(8 V^{1/4})$. They trade off the number of rows guaranteed against the number of exceptions. The proof counts each row once even if several large primes produce it. Lean checks the finite second moment, a signed interval estimate and the extraction of disjoint pairs. The three asymptotic bounds remain paper results and allow individual exceptions. See the [evidence table](STATUS.md), [prior work](REFERENCES.md) and [remaining questions](FRONTIER.md).
 
 ## When a search fails
 
