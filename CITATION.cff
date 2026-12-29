@@ -4,7 +4,7 @@ type: software
 title: "Erdős–Straus decompositions and short witnesses"
 authors:
   - name: "Arksine"
-version: "0.3.0"
+version: "0.4.0"
 repository-code: "https://github.com/Arksine06/erdos-straus"
 keywords:
   - "Erdős–Straus conjecture"

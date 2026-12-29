@@ -1,5 +1,13 @@
 # Open questions
 
+## Finding a pair without prescribing its spacing
+
+For a prime $p\equiv1\pmod{24}$, must there be at least two distinct first denominators $x$ with $0<H=4x-p$, $H^2\le2p$ and strict solutions of both types? This would be stronger than finding one decomposition. The [gap theorem](papers/paired-solutions.md) restricts pairs once they exist. At $p=97$ two mixed rows exist in the window, yet no pair there meets the threshold $G\le16$.
+
+The [residue tests](papers/row-obstructions.md) give another way to study a candidate $x$. To use them for every input we would have to prove that some actual factorization of $(p+H)/4$ supplies the needed exponents as $H$ varies with $p$ fixed.
+
+The [analytic note](papers/many-rows.md) answers this two-row question outside an exceptional set of size $O(X\exp(-0.054(\log X)^{2/3}))$ in $(X,2X]$ for sufficiently large $X$. The bound grows with $X$, so it leaves room for individual primes with no successful row.
+
 ## From one row to an arbitrary input
 
 The [signed-sum theorem](papers/signed-sums.md) describes a group built from the actual prime factors of $px$ for one value of $x$. It provides no mechanism forcing a suitable quotient or an attained target as $x$ varies for a fixed prime. The [three tests](papers/three-tests.md) even fail together on some primes that have many solutions. An existence argument could still use information outside those tests.

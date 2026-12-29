@@ -1,6 +1,22 @@
 # Sources and dependencies
 
-These references identify the statements used or compared in the [note](papers/short-witnesses.md). The note supplies its own proofs. It does not require conjectural estimates, unpublished numerical tables or a hypothesis on zeros of L-functions.
+Each section identifies the results used or compared in the corresponding notes. The [short-witness note](papers/short-witnesses.md) supplies its own proofs. It does not require conjectural estimates, unpublished numerical tables or a hypothesis on zeros of L-functions.
+
+## Pairs and residues in v0.4.0
+
+- [Bello Hernández, Benito and Fernández, *On Egyptian fractions*, equation (3)](https://arxiv.org/pdf/1010.2035v2#page=2) gives the family containing the parameters in the [spacing theorem](papers/paired-solutions.md). In their notation set $\alpha+1=x/w$, $4\beta+3=H$ and $4\gamma+3=(4w+1)/H$. Here $4\mid\alpha+1$. The note recovers the parameter from both differences and proves an interval free of other normalized gaps under the stated restrictions.
+- [Robert Israel's 2014 program for OEIS A073101](https://oeis.org/A073101/internal) uses the divisor factorization. [Kyle Bradford, *Elementary Patterns from the Erdős–Straus Conjecture*, Propositions 1 and 2](https://math.colgate.edu/~integers/z54/z54.pdf#page=2) gives the two divisor tests. [Dahan, Theorem 2.6, Corollary 2.7 and Proposition 2.10](https://arxiv.org/html/2608.24035v2#S2) treats the coprime divisors and the two targets. We give the short derivation to fix strict ordering and to relate the indices to denominator differences.
+- [CENTL's signed exponents](https://github.com/nightwarelabz/centl/blob/6cb70242a392e8589779323e6df76f9f0e3c06a0/research/erdos-straus/ES-TWO-TARGET-SIGNED-BOX-EQUIVALENCE.md#L11-L96), [Jacobi saturation](https://github.com/nightwarelabz/centl/blob/6cb70242a392e8589779323e6df76f9f0e3c06a0/research/erdos-straus/JACOBI-SATURATION.md#L15-L56) and [powers of two](https://github.com/nightwarelabz/centl/blob/6cb70242a392e8589779323e6df76f9f0e3c06a0/research/erdos-straus/DYADIC-TRAP-LATTICE.md#L34-L78) are precedents for the [residue note](papers/row-obstructions.md). The intervals in that note use the exponent of two in $x$. The three small moduli $3,7,15$ already occur in the saturation analysis.
+- For the shifts $3$ and $7$ see [Dahan, Theorem 2.9(b,c)](https://arxiv.org/pdf/2611.08717v1#page=14), including a case where both types occur at $7$. See also [Anaxia's earlier formal work modulo seven](https://github.com/anaxia-research/ErdosProblem1/blob/0d3c892a55d81867f8ae0ca9429e69a43dc4097e/first-denominators/lean/FirstDenominators/M7.lean). Our [companion](lean/README.md) derives the specified divisor implications directly in Lean.
+
+### Exceptional sets and the number of distinct rows
+
+The [analytic note](papers/many-rows.md) applies [Kedlaya's statement of Bombieri–Vinogradov, Theorem 17.1](https://kskedlaya.org/ant/chap-bombieri.html) at each endpoint and inside a partial summation integral. The other main estimates are derived in the note.
+
+- [Dahan, Propositions 7.3 and 7.5](https://arxiv.org/pdf/2611.08717v1#page=52) treats grouping by large primes, conditional independence on a complete period and transfer by expansion. The [appendix of Peled, Yadin and Yehudayoff](https://arxiv.org/pdf/0801.0059v3#page=29) provides related background on polynomial bounds for a binomial law. We give the second-moment argument for the weighted variables and independent switches in full.
+- [Trybushnyi, Theorem 1.1](https://arxiv.org/pdf/2611.14167v2#page=1) and [Kandukoori, Ramesh and Kumar, Theorem 1 and the prime bound](https://github.com/sushaan-k/erdos-straus-lean/blob/f6c99eaaca6ec7a7226a7a16bef1cd2b09e36660/README.md#L9-L25) treat the $3/4$ exponent for exceptional inputs. The latter repository includes [weighted prime sums, conditioning and transfer](https://github.com/sushaan-k/erdos-straus-lean/blob/f6c99eaaca6ec7a7226a7a16bef1cd2b09e36660/README.md#L91-L110). Our bounds specify a shift window, a number of different first denominators and a type or pairing requirement. We do not claim an improved general exponent.
+
+These comparisons describe the proofs and checks supplied here. They do not establish priority.
 
 ## Dependencies of the v0.3.0 notes
 

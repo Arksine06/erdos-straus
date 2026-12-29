@@ -1,5 +1,17 @@
 # Guide to the Lean companion
 
+## Paired solutions and residues in v0.4.0
+
+The [v0.4.0 module guide](https://github.com/Arksine06/erdos-straus-lean/blob/v0.4.0/MODULES.md#paired-solutions-in-v040) lists eight added modules with 27 theorems and five definitions. The [companion](https://github.com/Arksine06/erdos-straus-lean/tree/v0.4.0) imports 104 modules and checks 490 selected declarations, including earlier work. Names below omit the `ErdosStraus` prefix.
+
+- [ExactSpacing.characterize](https://github.com/Arksine06/erdos-straus-lean/blob/v0.4.0/ExactSpacing.lean) proves the existence equivalence in [Theorem 1](../papers/paired-solutions.md) with the strict rational equation. It assumes primality, $0<H<p$ and $H+p=4x$. [ReverseSpacing.back](https://github.com/Arksine06/erdos-straus-lean/blob/v0.4.0/ReverseSpacing.lean) recovers $D=pw$ and $x=4wt$. The paper also identifies the types and proves uniqueness for each pair.
+- [GapBound.window and GapBound.bound](https://github.com/Arksine06/erdos-straus-lean/blob/v0.4.0/GapBound.lean) give $6H<p$ in the stated range and the inequality $16mn<(m-pj)^2$ under the normalized hypotheses. The paper supplies the parameters, the bound $8m\le p+H$, positivity of $n$ and the formula for $G$. The full gap theorem still depends on these steps.
+- For the [residue note](../papers/row-obstructions.md), [RowSigns](https://github.com/Arksine06/erdos-straus-lean/blob/v0.4.0/RowSigns.lean) checks the interval union and divisor tests for $3,7,15$. [ExponentLift](https://github.com/Arksine06/erdos-straus-lean/blob/v0.4.0/ExponentLift.lean) checks exponent correction and the obstruction modulo $12$. The general group argument, the factor list modulo $35$ and the passage from these tests to solutions are given on paper.
+
+The [analytic estimates for many rows](../papers/many-rows.md) are paper proofs. The companion contains no formalization of the conditional mean, transfer to integers, repeated-row estimate or asymptotic constants.
+
+## Historical verification through v0.3.0
+
 The companion project is [Arksine06/erdos-straus-lean](https://github.com/Arksine06/erdos-straus-lean). Use its module index and pinned toolchain. The v0.3.0 map uses [commit 439d954](https://github.com/Arksine06/erdos-straus-lean/tree/439d9543b0458fdedbe74ee50934aa163ee812ce) with Lean 4.33.1 and mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The [upstream check](https://github.com/Arksine06/erdos-straus-lean/blob/439d9543b0458fdedbe74ee50934aa163ee812ce/scripts/check-upstream.py) compares the target type with [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/28503fd490f4419ab2301b0503d9223ed764ef8a/FormalConjectures/ErdosProblems/242.lean#L39-L43), imports 96 modules and checks 458 selected axiom reports. Reproduction commands are in the [companion README](https://github.com/Arksine06/erdos-straus-lean/blob/439d9543b0458fdedbe74ee50934aa163ee812ce/README.md).
 
 ## Signed sums and divisibility

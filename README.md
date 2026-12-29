@@ -1,6 +1,6 @@
 # Erdős–Straus decompositions and short witnesses
 
-**Arksine** · Version 0.3.0 · [Citation](CITATION.cff)
+**Arksine** · Version 0.4.0 · [Citation](CITATION.cff)
 
 [Erdős problem 242](https://www.erdosproblems.com/242) asks whether every integer $n>2$ admits a decomposition
 
@@ -9,6 +9,28 @@ $$
 $$
 
 in integers. **The universal existence question remains open in this work.**
+
+## Two solutions with the same first denominator
+
+For $4/73$ take $(20,220,4015)$ and $(20,219,4380)$. The second denominators differ by one, the third by $365$, and $4\cdot1\cdot365=73\cdot20$. What forces this equality?
+
+Fix a prime $p\equiv1\pmod4$ and a first denominator $x$ with $0<H=4x-p<p$. The [note on paired solutions](papers/paired-solutions.md) proves that a pair with $4\,|\Delta y|\,|\Delta z|=px$ exists exactly when a positive $w$ satisfies
+
+$$
+4w\mid x,\qquad H\mid4w+1.
+$$
+
+This condition picks out a [known parameter family](REFERENCES.md). We recover $w$ from the two solutions. If $p\equiv1\pmod{24}$ and $H^2\le2p$, a pair with one solution of each type either attains the equality or has $4\,|\Delta y|\,|\Delta z|>16px$. The example $p=97$ shows what even that wider search can miss.
+
+[Which residues can the divisors actually reach?](papers/row-obstructions.md) gives two intervals of exponents for constructing solutions and explains a failure modulo $35$. The prime factors generate the full unit group, but two copies of $3$ leave one required exponent out of reach.
+
+[Lean proves the existence equivalence](lean/README.md) and checks parts of the gap and residue arguments. The reduction to the gap inequality is a paper proof.
+
+## How often do such rows occur?
+
+The [analytic note](papers/many-rows.md) counts **distinct first denominators** for primes $X<p\le2X$ with $p\equiv1\pmod4$. Write $V=\log X$. For sufficiently large $X$, outside $O(X\exp(-0.054 V^{2/3}))$ exceptions, each such prime has at least $0.001 V^{2/3}$ paired rows with $H\le\exp(1.5968 V^{1/3})$.
+
+For rows containing Type II solutions the note gives two further estimates with $H\le\exp(8 V^{1/4})$. They trade off the number of rows guaranteed against the number of exceptions. The proof counts each row once even if several large primes produce it. These asymptotic bounds still allow individual exceptions. See the [evidence table](STATUS.md), [prior work](REFERENCES.md) and [remaining questions](FRONTIER.md).
 
 ## When a search fails
 
@@ -96,6 +118,8 @@ The first command checks all supplied rows and the historical interval index. Fo
 3. See the [Lean guide](lean/README.md) for the exact declarations in the companion project [Arksine06/erdos-straus-lean](https://github.com/Arksine06/erdos-straus-lean). The [status table](STATUS.md) separates paper proofs, formally checked implications and computation. The [open questions](FRONTIER.md) explain what is still missing.
 
 ## Provenance
+
+The paired-solution argument and the residue tests were written and reviewed in separate AI-assisted passes. The review derived the gap formula from the original equation and checked the restrictions on the two solution types. The [source comparison](REFERENCES.md) credits the known parameter family, single-solution tests and earlier work on small moduli. We make no claim of priority.
 
 AI agents contributed to the conception, derivations, writing, code, Lean proofs, computation and separate review passes. These checks are not human peer review. The short criterion and the common obstruction have public antecedents in [pasky's work](REFERENCES.md). The note spells out the specialization that controls the Type II modulus and both heights. No claim of priority or peer review is made. Please cite the specific revision and identify any data or proof you use.
 
